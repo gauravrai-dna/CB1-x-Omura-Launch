@@ -18,9 +18,7 @@
   a{color:inherit}
   .wrap{max-width:1480px;margin:0 auto;padding:0 clamp(20px,4vw,64px)}
   .hero .wrap{grid-template-columns:1.25fr .75fr}
-  .hero p{max-width:640px}
   .video{max-width:380px}
-  .hero .video{max-width:290px}
   header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:69px}
   header img{height:34px}
@@ -32,13 +30,9 @@
 
   .hero{background:linear-gradient(160deg,var(--brand) 0%,#0a2626 100%);color:#fff;padding:44px 0}
   .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-  .eyebrow{display:inline-block;font-size:clamp(16px,1.6vw,22px);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
   .hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.1;margin:0 0 18px}
-  .hero p{font-size:18px;color:#d5e2e0;margin:0 0 28px;max-width:520px}
-  .hero .note{font-size:13px;color:#a9bfbc;margin-top:16px}
   .video{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.35)}
   .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .video .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8aa;font-size:14px;text-align:center;padding:20px}
 
   section{padding:72px 0}
   h2{font-size:clamp(26px,3.2vw,36px);line-height:1.2;margin:0 0 14px}
@@ -76,8 +70,6 @@
   @media (prefers-reduced-motion:reduce){ul.ticks li::after{animation:none;opacity:0}}
   .callout{background:#eef4f2;border-left:4px solid var(--brand-2);padding:16px 20px;border-radius:8px;font-size:15px;color:var(--ink)}
 
-  .price{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .price .big{font-size:34px;font-weight:700;color:var(--brand);margin:6px 0}
 
   details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
   summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
@@ -86,7 +78,6 @@
   details p{color:var(--muted);margin:12px 0 0}
 
   .cta{background:var(--brand);color:#fff;text-align:center}
-  .cta p{color:#d5e2e0}
 
   footer{background:#0a1d1d;color:#9fb3b0;font-size:13px;padding:40px 0}
   /* White footer, laid out like CB1's main site footer */
@@ -133,8 +124,6 @@
   .wa-float svg{width:30px;height:30px;fill:#fff}
   @media (max-width:860px){.ft-cols{grid-template-columns:1fr}.ft-copy{text-align:left}}
   footer a{color:#cfe0dd}
-  footer .legal{border-top:1px solid #1f3534;margin-top:24px;padding-top:20px}
-  footer .row{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
 
   @media (max-width:860px){
     .hero .wrap,.split{grid-template-columns:1fr}
@@ -154,7 +143,6 @@
   .hero .wrap{position:relative;z-index:2}
   /* Hero uses the same clean gradient as the partner logo panels */
   .hero{background:linear-gradient(140deg,#0f3b3a,#0a2626);animation:none}
-  .hero .blob{display:none}
   /* Hero option B: three-brand lockup with a custom thin × */
   .hero-b{background:radial-gradient(ellipse at 20% 30%,#12302c 0%,#081210 50%,#030505 100%);border-top:1px solid rgba(255,255,255,.08)}
   .brand-lockup{display:flex;align-items:center;gap:clamp(16px,2.2vw,30px);margin-bottom:34px;flex-wrap:wrap}
@@ -216,11 +204,9 @@
   .hv-btn svg{width:28px;height:28px;grid-area:1/1;fill:#fff}
   .hv-btn .i-play{margin-left:3px}
   @media (hover:none){.hv-btn{opacity:.85}}
-  .hv-btn .ln{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
-  .hv-btn[hidden]{display:none}
   .hv-btn .i-play,.hv-btn .i-sound{display:none}
-  .hv-btn.is-paused .i-pause,.hv-btn.is-on .i-muted{display:none}
-  .hv-btn.is-paused .i-play,.hv-btn.is-on .i-sound{display:block}
+  .hv-btn.is-paused .i-pause{display:none}
+  .hv-btn.is-paused .i-play{display:block}
   .bl-cb1{height:40px;width:auto;filter:brightness(0) invert(1)}
   .brand-lockup .bl-logo{height:62px}
   .bl-x{position:relative;width:18px;height:18px;flex:none;opacity:.75}
@@ -228,14 +214,9 @@
   .bl-x::before{transform:translate(-50%,-50%) rotate(45deg)}
   .bl-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
   @media (max-width:600px){.bl-cb1{height:28px}.brand-lockup .bl-logo{height:44px}.bl-x{width:12px;height:12px}.bl-x::before,.bl-x::after{width:16px}}
-  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:1;animation:float 14s ease-in-out infinite}
-  .blob.b1{width:420px;height:420px;background:#c9a14a;top:-140px;right:-100px}
-  .blob.b2{width:360px;height:360px;background:#2f8f86;bottom:-160px;left:-120px;animation-delay:-5s}
-  .blob.b3{width:220px;height:220px;background:#6fc3b5;top:40%;left:45%;opacity:.25;animation-delay:-9s}
   @keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
   @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.08)}66%{transform:translate(-25px,20px) scale(.95)}}
 
-  .hero h1 .hl{background:linear-gradient(90deg,#e8c876,#c9a14a,#f3dc9b);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero h1{margin-bottom:28px}
   .hero .btn.light{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.85);box-shadow:none}
   /* Hero outline button: arrow nudges on loop; white fill sweeps in left→right on hover */
@@ -245,11 +226,6 @@
   .hero .btn.light:hover::after{transform:scaleX(1)}
   .hero .btn.light::before{content:"→";order:2;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
   @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
-  .h1-sub{display:block;font-size:clamp(22px,2.4vw,32px);font-weight:600;color:#e6efed;line-height:1.3;margin-bottom:6px}
-  .omura-word{position:relative;display:inline-block;font-size:inherit;line-height:inherit;font-weight:700;
-    background:linear-gradient(100deg,#c9a14a 0%,#f3dc9b 25%,#c9a14a 45%,#e8c876 65%,#f7e7b4 80%,#c9a14a 100%);background-size:250% 100%;
-    -webkit-background-clip:text;background-clip:text;color:transparent;animation:goldFlow 6s linear infinite;
-}
   @keyframes goldFlow{from{background-position:0% 0}to{background-position:-250% 0}}
   @keyframes drawLine{to{transform:scaleX(1)}}
   .hero-in>*{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -258,8 +234,6 @@
   @keyframes rise{to{opacity:1;transform:none}}
 
   .video{border:1px solid rgba(255,255,255,.18)}
-  .phone{position:relative}
-  .phone{box-shadow:0 24px 60px rgba(0,0,0,.35)}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
   @keyframes glow{0%,100%{box-shadow:0 24px 60px rgba(0,0,0,.35),0 0 40px rgba(201,161,74,.25)}50%{box-shadow:0 34px 70px rgba(0,0,0,.4),0 0 70px rgba(47,143,134,.45)}}
 
@@ -289,8 +263,6 @@
   .step:nth-child(3){animation-delay:-1.8s}
   .step:nth-child(4){animation-delay:-1.5s}
   @keyframes stepFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
-  .price .card:nth-child(1){background:linear-gradient(160deg,#fff,#f2f7f5)}
-  .price .big{background:linear-gradient(90deg,var(--brand),#2f8f86);-webkit-background-clip:text;background-clip:text;color:transparent}
 
   h2.under{position:relative;display:inline-block}
   h2.under::after{content:"";display:block;height:4px;width:0;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,var(--accent),#2f8f86);transition:width 1s cubic-bezier(.2,.7,.2,1) .2s}
@@ -355,7 +327,6 @@
   h1{font-weight:500}
   h2{font-weight:400}
   h3{font-weight:600}
-  .omura-word{font-weight:600}
   /* Support section */
   .support{background:#fff}
   /* Care-from-home section: mirrored split (text left, portrait video right) */
@@ -390,28 +361,6 @@
   @media (max-width:760px){.help-grid{grid-template-columns:1fr}}
   .support h2.under{display:block}
   .support h2.under::after{margin-left:auto;margin-right:auto}
-  .support-split{display:grid;grid-template-columns:1fr 1fr;max-width:1100px;margin:0 auto;position:relative}
-  .support-split::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:1px;
-    background:linear-gradient(180deg,transparent,var(--accent) 20%,var(--accent) 80%,transparent)}
-  .sp{display:flex;flex-direction:column;align-items:flex-start;padding:8px clamp(24px,5vw,72px)}
-  .sp-label{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#b8903c;margin-bottom:10px}
-  .sp h3{font-size:clamp(22px,2vw,28px);font-weight:500;margin:0 0 10px}
-  .sp p{margin:0 0 22px;color:var(--muted);font-size:15px}
-  .sp-big{font-family:"Josefin Sans",Inter,sans-serif;font-size:clamp(22px,2.2vw,30px);color:var(--brand);text-decoration:none;line-height:1.2;transition:color .2s}
-  .sp-big:hover{color:#2f8f86}
-  .sp-hours{margin-top:6px;font-size:14px;color:var(--muted)}
-  .sp-hours a{color:var(--muted)}
-  .sp-link{margin-top:24px;font-weight:600;font-size:15px;color:var(--brand);text-decoration:none;
-    padding-bottom:3px;background:linear-gradient(var(--brand),var(--brand)) no-repeat 0 100%/0 1.5px;transition:background-size .35s}
-  .sp-link:hover{background-size:100% 1.5px}
-  .sp-link span{display:inline-block;transition:transform .25s}
-  .sp-link:hover span{transform:translateX(5px)}
-  @media (max-width:760px){
-    .support-split{grid-template-columns:1fr}
-    .support-split::before{display:none}
-    .sp{padding:28px 4px}
-    .sp+.sp{border-top:1px solid var(--accent)}
-  }
   /* FAQ: left-aligned, Josefin questions, like CB1's site */
   .faq h2{text-align:center}
   .faq h2.under{display:block;margin-bottom:28px}
@@ -436,14 +385,6 @@
   .ripple:nth-child(2){animation-delay:-2s}.ripple:nth-child(3){animation-delay:-4s}
   @keyframes ripple{from{transform:scale(.4);opacity:1}to{transform:scale(3.2);opacity:0}}
 
-  .totop{position:fixed;right:24px;bottom:24px;width:52px;height:52px;border:0;padding:0;border-radius:50%;background:#fff;cursor:pointer;z-index:30;box-shadow:0 8px 24px rgba(16,35,43,.18);opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .35s,transform .35s,box-shadow .25s}
-  .totop.show{opacity:1;transform:none;pointer-events:auto}
-  .totop:hover{box-shadow:0 12px 30px rgba(16,35,43,.28);transform:translateY(-3px)}
-  .totop svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-  .totop{background:var(--brand);width:58px;height:58px}
-  .totop .track{fill:none;stroke:rgba(255,255,255,.2);stroke-width:3}
-  .totop .ring{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .1s linear}
-  .totop .arrow{position:relative;color:#fff;font-size:20px;font-weight:700;line-height:58px}
   /* Header button: soft pulsing ring */
   .hdr-actions{display:flex;align-items:center;gap:22px}
   .hdr-phone{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:#3a4a47;transition:background .25s,color .25s}
@@ -478,47 +419,6 @@
 
 <!-- HERO -->
 <div class="progress" id="progress"></div>
-<!-- HERO OPTION A (original), hidden for now, kept for reference
-<section class="hero">
-  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>  <div class="wrap">
-    <div class="hero-in">
-      <span class="eyebrow">CB1 Medical x Omura</span>
-      <h1>Specialist-led care,<br>in collaboration with <span class="omura-word">Omura</span></h1>
-      <p>Every treatment decision made by a GMC-registered specialist, only where clinically appropriate.</p>
-      <a class="btn light" href="https://patient.cb1medical.com/?utm_source=landing&utm_medium=web&utm_campaign=cb1_omura_launch&utm_content=hero">Check your eligibility</a>
-    </div>
-    <div class="video phone">
-      <iframe src="https://player.vimeo.com/video/1254240478?title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="CB1 x Omura – Launch Video 1" loading="lazy"></iframe>
-    </div>
-  </div>
-</section>
-END HERO OPTION A -->
-
-<!-- HERO OPTION B (three-brand lockup, portrait video), hidden for now, kept for reference
-<section class="hero hero-b">
-  <div class="wrap">
-    <div class="hero-in">
-      <div class="brand-lockup" role="img" aria-label="CB1 Medical, Omura and Dalgety">
-        <img class="bl-cb1" src="https://cb1medical.com/wp-content/themes/devol/img/cb1-logo.svg" alt="">
-        <span class="bl-x" aria-hidden="true"></span>
-        <span class="logo-crop logo-omura bl-logo"></span>
-        <span class="bl-x" aria-hidden="true"></span>
-        <span class="logo-crop logo-dalgety bl-logo"></span>
-      </div>
-      <h1>Specialist-led care you can trust</h1>
-      <ul class="hero-points">
-        <li><span class="hp-dash" aria-hidden="true"></span>Every decision made by a GMC-registered specialist</li>
-        <li><span class="hp-dash" aria-hidden="true"></span>Supported by trusted partners at every step</li>
-      </ul>
-      <a class="btn light" href="https://patient.cb1medical.com/?utm_source=landing&utm_medium=web&utm_campaign=cb1_omura_launch&utm_content=hero_b">Check your eligibility</a>
-    </div>
-    <div class="video phone">
-      <iframe src="https://player.vimeo.com/video/1254240478?title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="CB1 x Omura – Launch Video 1" loading="lazy"></iframe>
-    </div>
-  </div>
-</section>
-END HERO OPTION B -->
-
 <!-- HERO OPTION C (for comparison): same content, landscape Omura how-to video -->
 <section class="hero hero-b hero-c">
   <div class="hero-ripples" aria-hidden="true"><span class="ripple"></span><span class="ripple"></span><span class="ripple"></span></div>
@@ -544,10 +444,6 @@ END HERO OPTION B -->
         <button type="button" class="hv-btn" id="hvPlay" aria-label="Pause video">
           <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
           <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-        </button>
-        <button type="button" class="hv-btn" id="hvMute" aria-label="Unmute video" hidden>
-          <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="ln" d="M16.5 9.5l5 5m0-5l-5 5"/></svg>
-          <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="ln" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11"/></svg>
         </button>
       </div>
     </div>
@@ -782,24 +678,17 @@ END HERO OPTION B -->
 </script>
 <script src="https://player.vimeo.com/api/player.js"></script>
 <script>
-/* Hero option C: custom play/pause and mute buttons for the background video */
+/* Hero: custom play/pause button for the background video */
 (function(){
   var frame=document.getElementById('heroCVideo');
   if(!frame||!window.Vimeo) return;
-  var player=new Vimeo.Player(frame), playBtn=document.getElementById('hvPlay'), muteBtn=document.getElementById('hvMute');
-  var paused=false, soundOn=false;
+  var player=new Vimeo.Player(frame), playBtn=document.getElementById('hvPlay');
+  var paused=false;
   playBtn.addEventListener('click',function(){
     paused=!paused;
     (paused?player.pause():player.play()).catch(function(){});
     playBtn.classList.toggle('is-paused',paused);
     playBtn.setAttribute('aria-label',paused?'Play video':'Pause video');
-  });
-  muteBtn.addEventListener('click',function(){
-    soundOn=!soundOn;
-    player.setMuted(!soundOn).catch(function(){});
-    player.setVolume(soundOn?1:0).catch(function(){});
-    muteBtn.classList.toggle('is-on',soundOn);
-    muteBtn.setAttribute('aria-label',soundOn?'Mute video':'Unmute video');
   });
 })();
 </script>
