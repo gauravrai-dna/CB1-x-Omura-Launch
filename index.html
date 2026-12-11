@@ -39,7 +39,8 @@
   .lead{color:var(--muted);font-size:17px;max-width:680px;margin:0 0 40px}
   .center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
 
-  .partners{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .partners{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;max-width:1040px;margin-left:auto;margin-right:auto}
+  .partners .card p{max-width:400px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
   .card h3{margin:0 0 8px;font-size:19px}
   .card p{margin:0;color:var(--muted);font-size:15px}
@@ -176,13 +177,13 @@
   /* Hero option C: text left, wide 16:9 video right */
   .hero.hero-c{border-top:1px solid rgba(255,255,255,.08)}
   /* Keep the three logos on one line; they scale down a touch on narrower screens */
-  .hero-c .brand-lockup{flex-wrap:nowrap;gap:clamp(8px,1.1vw,18px)}
+  .hero-c .brand-lockup{flex-wrap:nowrap;gap:clamp(14px,1.8vw,28px)}
   .hero-c .brand-lockup>*{flex:none}
   .hero.hero-c h1{font-size:clamp(28px,2.8vw,42px);line-height:1.15}
-  .hero-c .bl-cb1{height:clamp(24px,2.35vw,38px)}
-  .hero-c .brand-lockup .bl-logo{height:clamp(38px,3.7vw,58px)}
-  .hero-c .bl-x{width:14px;height:14px}
-  .hero-c .bl-x::before,.hero-c .bl-x::after{width:18px}
+  .hero-c .bl-cb1{height:clamp(30px,2.9vw,46px)}
+  .hero-c .brand-lockup .bl-logo{height:clamp(48px,4.6vw,72px)}
+  .hero-c .bl-x{width:18px;height:18px;position:relative;left:-6px}
+  .hero-c .bl-x::before,.hero-c .bl-x::after{width:23px}
   .hero-c .hero-points li{font-size:16px}
   .hero.hero-c .wrap{grid-template-columns:minmax(0,.78fr) minmax(0,1.32fr);gap:clamp(32px,4vw,64px)}
   /* The video is ~1.89:1 inside a 16:9 player, so crop the box to hide Vimeo's black bars */
@@ -424,12 +425,11 @@
   <div class="hero-ripples" aria-hidden="true"><span class="ripple"></span><span class="ripple"></span><span class="ripple"></span></div>
   <div class="wrap">
     <div class="hero-in">
-      <div class="brand-lockup" role="img" aria-label="CB1 Medical, Omura and Dalgety">
+      <div class="brand-lockup" role="img" aria-label="CB1 Medical and Omura">
         <img class="bl-cb1" src="https://cb1medical.com/wp-content/themes/devol/img/cb1-logo.svg" alt="">
         <span class="bl-x" aria-hidden="true"></span>
         <span class="logo-crop logo-omura bl-logo"></span>
-        <span class="bl-x" aria-hidden="true"></span>
-        <span class="logo-crop logo-dalgety bl-logo"></span>
+        <!-- DALGETY, hidden for now: <span class="bl-x" aria-hidden="true"></span><span class="logo-crop logo-dalgety bl-logo"></span> -->
       </div>
       <h1>Specialist-led care you<br>can trust</h1>
       <ul class="hero-points">
@@ -454,11 +454,11 @@
 <section>
   <div class="wrap center">
     <h2>About the collaboration</h2>
-    <p class="lead">Three UK-focused organisations working together to support patients who are prescribed medical treatment by a specialist.</p>
+    <p class="lead">Two UK-focused organisations working together to support patients who are prescribed medical treatment by a specialist.</p>
     <div class="partners" style="text-align:left">
       <div class="card"><div class="logo-panel"><img class="logo-cb1" src="https://cb1medical.com/wp-content/themes/devol/img/cb1-logo.svg" alt="CB1 Medical"></div><span class="tag">Clinic</span><h3>CB1 Medical</h3><p>A CQC-regulated, clinician-led clinic. Our specialist consultants assess each patient and decide whether treatment is suitable.</p></div>
       <div class="card"><div class="logo-panel"><span class="logo-crop logo-omura" role="img" aria-label="Omura"></span></div><span class="tag">Medical device</span><h3>Omura</h3><p>Omura designs medical devices and provides device support directly to patients who are prescribed a compatible treatment.</p></div>
-      <div class="card"><div class="logo-panel"><span class="logo-crop logo-dalgety" role="img" aria-label="Dalgety"></span></div><span class="tag">UK producer</span><h3>Dalgety</h3><p>A UK medical producer, named Producer of the Year at the Business Awards 2025.</p></div>
+      <!-- DALGETY CARD, hidden for now`n      <div class="card"><div class="logo-panel"><span class="logo-crop logo-dalgety" role="img" aria-label="Dalgety"></span></div><span class="tag">UK producer</span><h3>Dalgety</h3><p>A UK medical producer, named Producer of the Year at the Business Awards 2025.</p></div>`n      END DALGETY CARD -->
     </div>
   </div>
 </section>
@@ -628,7 +628,7 @@
     <div class="ft-note">
       <h4>Legal Disclaimer Note</h4>
       <p>Appointments are for private clinical evaluations only. Consultations do not guarantee a prescription. We are a private clinical consultation service booking appointments.</p>
-      <p>Medical treatment is a prescription-only medicine and is only prescribed by specialist consultants on the GMC specialist register where clinically appropriate. This page provides information about CB1 Medical's clinical service and is not an advertisement for any prescription-only medicine. Omura and Dalgety are independent companies; their names and marks are used with permission.</p>
+      <p>Medical treatment is a prescription-only medicine and is only prescribed by specialist consultants on the GMC specialist register where clinically appropriate. This page provides information about CB1 Medical's clinical service and is not an advertisement for any prescription-only medicine. Omura is an independent company; its name and marks are used with permission.</p>
     </div>
     END LEGAL DISCLAIMER NOTE -->
     <div class="ft-bottom">
