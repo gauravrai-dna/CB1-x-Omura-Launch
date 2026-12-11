@@ -418,11 +418,13 @@
   .faq h2.under::after{margin-left:auto;margin-right:auto}
   .faq details{max-width:900px;margin-left:auto;margin-right:auto;padding:22px 22px;border-radius:14px;margin-bottom:14px}
   .faq summary{font-family:"Josefin Sans",Inter,sans-serif;font-weight:600;font-size:17px;color:var(--ink);align-items:center}
-  .faq summary::after{content:"+";flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin-left:16px;
-    border-radius:50%;border:1px solid #3d524e;color:#3d524e;font-family:Inter,sans-serif;font-size:20px;font-weight:300;line-height:1;
-    transition:background .25s,color .25s,transform .3s}
-  .faq details:hover summary::after{background:#eef3f2}
-  .faq details[open] summary::after{content:"+";background:#3d524e;color:#fff}
+  /* Same toggle as CB1's eligibility-check page: drawn +, fills on hover, turns 45° into × when open */
+  .faq summary::after{content:"";flex:none;width:34px;height:34px;margin-left:16px;box-sizing:border-box;
+    border-radius:50%;border:1.5px solid #3d524e;color:#3d524e;
+    background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;
+    transition:transform .3s,background-color .3s,color .3s}
+  .faq summary:hover::after{background-color:#3d524e;color:#fff}
+  .faq details[open] summary::after{content:"";transform:rotate(45deg);background-color:#3d524e;color:#fff}
   /* Treatment options: tighter video/text pairing, more breathing room */
   .split .callout{margin-top:40px}
   .cta .wrap{position:relative;z-index:2}
@@ -685,7 +687,7 @@ END HERO OPTION B -->
   <div class="wrap faq">
     <h2>Frequently asked questions</h2>
     <!-- TODO confirm with CB1: GP referral and confidentiality answers -->
-    <details><summary>Do I need a referral from my GP?</summary><p>No GP referral is needed to check your eligibility. As part of your assessment, our clinical team will review your medical history.</p></details>
+    <details><summary>Do I need a referral from my GP?</summary><p>No referral is needed. We'll request a copy of your medical records (Summary Care Record) to confirm your diagnosis and treatment history.</p></details>
     <details><summary>How much does it cost?</summary><p>The initial consultation is £50, refunded if you are not eligible. Treatment costs depend on what, if anything, is prescribed. See our <a href="https://cb1medical.com/pricing-guide/">pricing guide</a>.</p></details>
     <details><summary>Will I definitely receive treatment?</summary><p>No. Every patient is assessed individually, and treatment is only prescribed where your specialist decides it is clinically appropriate.</p></details>
     <details><summary>Is my information confidential?</summary><p>Yes. Your information is handled securely and in line with UK data protection law. See our <a href="https://cb1medical.com/privacy-and-cookies/">privacy policy</a>.</p></details>
