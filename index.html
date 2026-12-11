@@ -141,6 +141,8 @@
   html{scroll-behavior:smooth}
   header{transition:box-shadow .3s,background .3s;backdrop-filter:blur(10px)}
   header.scrolled{background:rgba(255,255,255,.88);box-shadow:0 6px 24px rgba(16,35,43,.08)}
+  /* Mobile: header slides away when scrolling down, returns when scrolling up */
+  @media (max-width:760px){header{transition:transform .35s ease,box-shadow .3s,background .3s}header.hdr-hide{transform:translateY(-100%);box-shadow:none}}
 
   .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0f3b3a,#0a2626,#14504c,#0f3b3a);background-size:300% 300%;animation:gradientShift 16s ease infinite}
   .hero .wrap{position:relative;z-index:2}
@@ -680,9 +682,11 @@
   })}
   sizeWaves();window.addEventListener('resize',sizeWaves);  var header=document.querySelector('header');
   var bar=document.getElementById('progress');
+  var lastY=window.scrollY;
   function onScroll(){
     var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
     header.classList.toggle('scrolled',y>10);
+    if(Math.abs(y-lastY)>6){header.classList.toggle('hdr-hide',y>lastY&&y>120);lastY=y;}
     bar.style.width=(h>0?(y/h)*100:0)+'%';
   }
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
