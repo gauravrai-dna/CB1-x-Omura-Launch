@@ -206,7 +206,8 @@
   .hv-btn:hover{background:rgba(255,255,255,.35);transform:scale(1.06)}
   .hv-btn svg{width:28px;height:28px;grid-area:1/1;fill:#fff}
   .hv-btn .i-play{margin-left:3px}
-  @media (hover:none){.hv-btn{opacity:.85}}
+  /* Touch screens: button hidden until the video is tapped, then fades out again */
+  @media (hover:none){.hero-wide-video:hover .hv-btn{opacity:0}.hero-wide-video.show-ctl .hv-btn,.hv-btn.is-paused{opacity:1}}
   .hv-btn .i-play,.hv-btn .i-sound{display:none}
   .hv-btn.is-paused .i-pause{display:none}
   .hv-btn.is-paused .i-play{display:block}
@@ -306,6 +307,13 @@
     .getting-text{padding:56px 0 24px}
     .getting-img{min-height:280px;margin:0 calc(-1 * clamp(20px,4vw,64px))}
     .getting-img img{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%)}
+    /* Mobile: heading and text, then the devices photo, then the button underneath */
+    .getting-grid{display:flex;flex-direction:column;align-items:stretch}
+    .getting-text{display:contents}
+    .getting-text h2{order:1;margin-top:56px}
+    .getting-text .lead{order:2;margin-bottom:8px}
+    .getting-img{order:3}
+    .getting-text .btn{order:4;align-self:center;margin:8px 0 52px}
   }
   .getting h2{color:#fff}
   .getting .lead{color:#c9d6d3;margin-bottom:28px}
@@ -337,7 +345,7 @@
   .split.split-rev{grid-template-columns:1.1fr .9fr}
   .split.split-rev>.video{order:2}
   .eyebrow-dark{display:block;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#b8903c;margin-bottom:12px}
-  @media (max-width:860px){.split.split-rev{grid-template-columns:1fr}.split.split-rev>.video{order:0}}
+  @media (max-width:860px){.split.split-rev{grid-template-columns:1fr}.split.split-rev>.video{order:-1}}
   /* Need help: two brand cards */
   .help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:40px auto 0;align-items:stretch}
   @media (max-width:1100px){.help-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -362,6 +370,8 @@
   .help-link span{display:inline-block;transition:transform .25s}
   .help-link:hover span{transform:translateX(5px)}
   @media (max-width:760px){.help-grid{grid-template-columns:1fr}}
+  @media (max-width:760px){header .hdr-cta{display:none}}
+  .m-br{display:none}@media (max-width:760px){.m-br{display:inline}section.cta h2{line-height:1.6}}
   .support h2.under{display:block}
   .support h2.under::after{margin-left:auto;margin-right:auto}
   /* FAQ: left-aligned, Josefin questions, like CB1's site */
@@ -595,7 +605,7 @@
 <section class="cta">
   <span class="ripple"></span><span class="ripple"></span><span class="ripple"></span>
   <div class="wrap">
-    <h2>Find out if CB1 is right for you</h2>
+    <h2>Find out if CB1<span class="m-br"> Medical</span><br class="m-br"> is right for you</h2>
     <a class="btn light" href="https://patient.cb1medical.com/?utm_source=landing&utm_medium=web&utm_campaign=cb1_omura_launch&utm_content=footer_cta">Check your eligibility</a>
   </div>
 </section>
@@ -686,6 +696,13 @@
   if(!frame||!window.Vimeo) return;
   var player=new Vimeo.Player(frame), playBtn=document.getElementById('hvPlay');
   var paused=false;
+  var box=frame.closest('.hero-wide-video'), hideT;
+  box.addEventListener('click',function(e){
+    var shown=box.classList.contains('show-ctl');
+    if(!shown && e.target.closest('.hv-btn') && matchMedia('(hover:none)').matches){e.stopPropagation();}
+    box.classList.add('show-ctl'); clearTimeout(hideT);
+    hideT=setTimeout(function(){box.classList.remove('show-ctl');},2500);
+  },true);
   playBtn.addEventListener('click',function(){
     paused=!paused;
     (paused?player.pause():player.play()).catch(function(){});
