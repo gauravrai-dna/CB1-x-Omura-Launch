@@ -89,6 +89,49 @@
   .cta p{color:#d5e2e0}
 
   footer{background:#0a1d1d;color:#9fb3b0;font-size:13px;padding:40px 0}
+  /* White footer, laid out like CB1's main site footer */
+  footer.ft{background:#fff;color:#4a5a60;font-family:"Josefin Sans",Inter,sans-serif;font-size:15px;padding:56px 0 28px;border-top:1px solid #e6ebe9}
+  .ft a{color:#10232b;text-decoration:none;transition:color .2s}
+  .ft a:hover{color:#2f8f86}
+  .ft-cols{display:grid;grid-template-columns:1fr 1.25fr .8fr;gap:clamp(32px,5vw,80px);align-items:stretch}
+  .ft-cols .ft-col:last-child{display:flex;flex-direction:column}
+  .ft-col h4{height:44px;display:flex;align-items:center;font-size:18px;font-weight:600;color:#10232b;margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid #e6ebe9;box-sizing:content-box}
+  .ft-col p{margin:0 0 14px;line-height:1.65}
+  .ft-col strong{color:#10232b;font-weight:600}
+  .ft-logo{height:28px;display:block}
+  .ft-more{display:inline-block;font-weight:600;color:#2f8f86!important;margin-top:2px}
+  .ft-more:hover{color:#10232b!important}
+  .ft-legal-links{margin-top:18px!important;font-size:14px;color:#8a979b}
+  .ft-legal-links a{color:#5d6d72}
+  .ft-social-intro{font-size:14.5px;color:#5d6d72}
+  .ft-social{list-style:none;margin:auto 0 14px;padding:0;display:flex;gap:22px}
+  .ft-social a{position:relative;display:grid;place-items:center;width:30px;height:30px;
+    transition:background .25s,border-color .25s,transform .25s}
+  .ft-social img{width:30px;height:30px;transition:opacity .25s}
+  .ft-social span{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);white-space:nowrap;font-size:12px;
+    background:#10232b;color:#fff;padding:4px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  .ft-social a:hover{transform:translateY(-3px)}
+  .ft-social a:hover img{opacity:.75}
+  .ft-social a:hover span{opacity:1;transform:translate(-50%,0)}  .wa-float svg .o{fill:none;stroke:currentColor;stroke-width:1.8}
+  .ft-note{margin-top:44px;padding-top:24px;border-top:1px solid #e6ebe9}
+  .ft-note h4{display:inline;font-size:14px;font-weight:600;color:#10232b;margin:0}
+  .ft-note h4::after{content:" — "}
+  .ft-note p{display:inline;margin:0;font-family:Inter,sans-serif;font-size:12.5px;color:#7a888c;line-height:1.7}
+  .ft-note p+p::before{content:" "}
+  .ft-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid #e6ebe9}
+  .ft-badges{display:flex;align-items:center;gap:40px}
+  .ft-badges img{height:50px;width:auto;opacity:.85;transition:opacity .25s}
+  .ft-badges a:hover img{opacity:1}
+  .ft-badge-mono{display:block;overflow:hidden;height:40px;position:relative;top:-4px}
+  .ft-badge-mono img{max-width:none;height:40px!important;filter:brightness(0) saturate(100%) invert(24%) sepia(9%) saturate(900%) hue-rotate(115deg);opacity:.75}
+  .ft-badges a[href*="cicouncil"]{width:35px;margin-left:-10px}
+  .ft-badges a[href*="ukmccs"]{width:56px}
+  .ft-copy{text-align:right;font-family:Inter,sans-serif;font-size:13px;color:#7a888c}
+  .wa-float{position:fixed;right:24px;bottom:24px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;
+    display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.2);transition:transform .25s}
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+  @media (max-width:860px){.ft-cols{grid-template-columns:1fr}.ft-copy{text-align:left}}
   footer a{color:#cfe0dd}
   footer .legal{border-top:1px solid #1f3534;margin-top:24px;padding-top:20px}
   footer .row{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
@@ -119,6 +162,9 @@
   /* Soft wave around the hero button */
   .hero .hero-in>.btn.light{animation:rise .9s cubic-bezier(.2,.7,.2,1) .36s forwards,heroWave 2.6s ease-out 1.3s infinite}
   .hero .hero-in>.btn.light:hover{animation:rise .01s forwards;opacity:1;transform:none}
+  /* Hero C background: the same gold ripple rings as the final CTA, spreading out from the top-left corner */
+  .hero-c .hero-ripples{position:absolute;left:0;top:0;width:0;height:0;z-index:1;pointer-events:none}
+  .hero-c .hero-ripples .ripple{border-color:rgba(201,161,74,.28)}
   @keyframes heroWave{0%{box-shadow:0 0 0 0 rgba(255,255,255,.28)}100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
   @media (prefers-reduced-motion:reduce){.hero .hero-in>.btn.light{animation:none;opacity:1;transform:none}}
   /* Hero bullet points: each slides in, then its gold circle and tick draw themselves */
@@ -328,7 +374,7 @@
   .help-card::after{content:"\201C";position:absolute;top:6px;right:22px;font-family:Georgia,serif;font-size:76px;line-height:1;color:#dcdcd4;pointer-events:none}
   .help-tag{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#c9a14a;margin-bottom:14px}
   .help-body{padding:30px 30px 30px;display:flex;flex-direction:column;flex:1}
-  .help-body h3{font-size:clamp(20px,1.8vw,24px);margin:0 0 10px;padding-right:44px}
+  .help-body h3{font-size:clamp(17px,1.4vw,20px);margin:0 0 10px;padding-right:44px;white-space:nowrap}
   .help-body>p{margin:0 0 22px;color:#3a4a50;font-family:"Josefin Sans",Inter,sans-serif;font-size:17px;line-height:1.6}
   .help-contact{display:flex;align-items:center;gap:14px;margin-bottom:22px}
   .help-contact svg{flex:none;width:44px;height:44px;padding:11px;border-radius:50%;background:#2f4a45;
@@ -382,8 +428,8 @@
   .cta .wrap{position:relative;z-index:2}
   .cta h2.under{display:block;margin-bottom:32px}
   .cta h2.under::after{display:none}
-  section.cta{padding-top:82px;padding-bottom:82px}
-  @media (max-width:860px){section.cta{padding-top:62px;padding-bottom:62px}}
+  section.cta{padding-top:87px;padding-bottom:87px}
+  @media (max-width:860px){section.cta{padding-top:67px;padding-bottom:67px}}
   .ripple{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:1px solid rgba(201,161,74,.35);animation:ripple 6s linear infinite;z-index:1}
   .ripple:nth-child(2){animation-delay:-2s}.ripple:nth-child(3){animation-delay:-4s}
   @keyframes ripple{from{transform:scale(.4);opacity:1}to{transform:scale(3.2);opacity:0}}
@@ -473,6 +519,7 @@ END HERO OPTION B -->
 
 <!-- HERO OPTION C (for comparison): same content, landscape Omura how-to video -->
 <section class="hero hero-b hero-c">
+  <div class="hero-ripples" aria-hidden="true"><span class="ripple"></span><span class="ripple"></span><span class="ripple"></span></div>
   <div class="wrap">
     <div class="hero-in">
       <div class="brand-lockup" role="img" aria-label="CB1 Medical, Omura and Dalgety">
@@ -654,17 +701,48 @@ END HERO OPTION B -->
   </div>
 </section>
 
-<footer>
+<footer class="ft">
   <div class="wrap">
-    <div class="row">
-      <div><strong style="color:#fff">CB1 Medical</strong><br>Tel: <a href="tel:01162731233">0116 273 1233</a> · <a href="mailto:enquiries@cb1medical.com">enquiries@cb1medical.com</a><br>Monday–Friday, 9am–5pm</div>
-      <div><a href="https://cb1medical.com/privacy-and-cookies/">Privacy &amp; cookies</a> · <a href="https://cb1medical.com/terms-and-conditions/">Terms &amp; conditions</a></div>
+    <div class="ft-cols">
+      <div class="ft-col">
+        <h4 class="ft-head-logo"><img class="ft-logo" src="https://cb1medical.com/wp-content/themes/devol/img/cb1-logo.svg" alt="CB1 Medical"></h4>
+        <p><strong>CB1 Medical Ltd</strong><br>Office phone support: <a href="tel:01162731233">0116 273 1233</a><br>Email inquiries: <a href="mailto:enquiries@cb1medical.com">enquiries@cb1medical.com</a></p>
+        <p><strong>Opening Hours:</strong><br>Monday to Friday, 9am to 5pm</p>
+      </div>
+      <div class="ft-col">
+        <h4>CQC Framework</h4>
+        <p>CB1 Medical clinic operations are fully registered and monitored by the Care Quality Commission (CQC) in the United Kingdom.</p>
+        <a class="ft-more" href="https://www.cqc.org.uk/">View our CQC report →</a>
+        <p class="ft-legal-links"><a href="https://cb1medical.com/privacy-and-cookies/">Privacy &amp; cookies</a> · <a href="https://cb1medical.com/terms-conditions/">Terms &amp; conditions</a></p>
+      </div>
+      <div class="ft-col">
+        <h4>Connect With Us</h4>
+        <p class="ft-social-intro">Follow CB1 Medical for clinic news and updates, or message us on WhatsApp.</p>
+        <ul class="ft-social">
+          <li><a href="https://www.facebook.com/profile.php/?id=100093022749503"><img src="https://cb1medical.com/wp-content/themes/devol/img/facebook.svg" alt="Facebook"><span>Facebook</span></a></li>
+          <li><a href="https://www.instagram.com/CB1Medical/"><img src="https://cb1medical.com/wp-content/themes/devol/img/instagram.svg" alt="Instagram"><span>Instagram</span></a></li>
+          <li><a href="https://www.linkedin.com/company/cb1medical"><img src="https://cb1medical.com/wp-content/themes/devol/img/linkedin.svg" alt="LinkedIn"><span>LinkedIn</span></a></li>
+          <li><a href="https://wa.me/441162731233"><img src="https://cb1medical.com/wp-content/themes/devol/img/whatsapp.svg" alt="WhatsApp"><span>WhatsApp</span></a></li>
+        </ul>
+      </div>
     </div>
-    <div class="legal">
-      CB1 Medical is regulated by the Care Quality Commission. Medical treatment is a prescription-only medicine and is only prescribed by specialist consultants on the GMC specialist register where clinically appropriate. This page provides information about CB1 Medical's clinical service and is not an advertisement for any prescription-only medicine. Omura and Dalgety are independent companies; their names and marks are used with permission.<br>© 2026 CB1 Medical
+    <!-- LEGAL DISCLAIMER NOTE, hidden for now, kept for reference
+    <div class="ft-note">
+      <h4>Legal Disclaimer Note</h4>
+      <p>Appointments are for private clinical evaluations only. Consultations do not guarantee a prescription. We are a private clinical consultation service booking appointments.</p>
+      <p>Medical treatment is a prescription-only medicine and is only prescribed by specialist consultants on the GMC specialist register where clinically appropriate. This page provides information about CB1 Medical's clinical service and is not an advertisement for any prescription-only medicine. Omura and Dalgety are independent companies; their names and marks are used with permission.</p>
+    </div>
+    END LEGAL DISCLAIMER NOTE -->
+    <div class="ft-bottom">
+      <div class="ft-badges">
+        <a href="https://www.cqc.org.uk/" aria-label="Regulated by the Care Quality Commission"><img src="https://cb1medical.com/wp-content/themes/devol/img/cqc-logo.svg" alt="Care Quality Commission"></a>
+        <a href="https://www.cicouncil.org.uk/" class="ft-badge-mono"><img src="https://cb1medical.com/wp-content/themes/devol/img/cic-logo.svg" alt="CIC member"></a>
+        <a href="https://www.ukmccs.org/" class="ft-badge-mono"><img src="https://cb1medical.com/wp-content/themes/devol/img/mcss-logo.svg" alt="MCCS member"></a>      </div>
+      <div class="ft-copy">© Copyright 2026 | CB1 Medical Ltd. All rights reserved.</div>
     </div>
   </div>
 </footer>
+<a class="wa-float" href="https://wa.me/441162731233" aria-label="Chat with CB1 Medical on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M4 20l1.2-4A8 8 0 1 1 8 19z"/><path d="M9.2 8.3c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.4 1.9 2.5 2.5l.6-.5c.2-.2.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3 0 .6-.4.8-.5.3-1.3.5-2.2.2a8 8 0 0 1-4.6-4.6c-.3-.9-.1-1.7.2-2.2z"/></svg></a>
 
 <script>
 (function(){
