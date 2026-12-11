@@ -22,7 +22,7 @@
   .video{max-width:380px}
   .hero .video{max-width:290px}
   header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:69px}
   header img{height:34px}
   .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;transition:background .2s}
   .btn:hover{background:var(--brand-2)}
@@ -139,6 +139,42 @@
   @keyframes pointIn{to{opacity:1;transform:none}}
   @keyframes dashIn{to{transform:scaleX(1)}}
   @media (prefers-reduced-motion:reduce){.hero-points li,.hp-dash{animation:none;opacity:1;transform:none}}
+  /* Hero option C: text left, wide 16:9 video right */
+  .hero.hero-c{border-top:1px solid rgba(255,255,255,.08)}
+  /* Keep the three logos on one line; they scale down a touch on narrower screens */
+  .hero-c .brand-lockup{flex-wrap:nowrap;gap:clamp(8px,1.1vw,18px)}
+  .hero-c .brand-lockup>*{flex:none}
+  .hero.hero-c h1{font-size:clamp(28px,2.8vw,42px);line-height:1.15}
+  .hero-c .bl-cb1{height:clamp(24px,2.35vw,38px)}
+  .hero-c .brand-lockup .bl-logo{height:clamp(38px,3.7vw,58px)}
+  .hero-c .bl-x{width:14px;height:14px}
+  .hero-c .bl-x::before,.hero-c .bl-x::after{width:18px}
+  .hero-c .hero-points li{font-size:16px}
+  .hero.hero-c .wrap{grid-template-columns:minmax(0,.78fr) minmax(0,1.32fr);gap:clamp(32px,4vw,64px)}
+  /* The video is ~1.89:1 inside a 16:9 player, so crop the box to hide Vimeo's black bars */
+  .hero.hero-c>.wrap{position:relative;top:-4px}
+  .hero-wide-video{position:relative;width:100%;aspect-ratio:1.89/1;border-radius:18px;overflow:hidden;background:transparent;
+    box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  /* Taller box: scale the player so the video covers it (sides trimmed slightly, no black bars) */
+  /* Box matches the video's own shape: full frame visible, Vimeo's black bars cropped off top and bottom */
+  .hero-wide-video iframe{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:16/9;transform:translateY(-50%);border:0;pointer-events:none}
+  @media (max-width:900px){.hero.hero-c .wrap{grid-template-columns:1fr}}
+  /* Custom play/pause and mute buttons over the background video */
+  /* Centred translucent white play/pause: shows while paused, and on hover while playing */
+  .hv-controls{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:10px;z-index:2}
+  .hv-btn{width:76px;height:76px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.22);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;padding:0;
+    box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;transition:opacity .3s,background .25s,transform .25s}
+  .hero-wide-video:hover .hv-btn,.hv-btn:focus-visible,.hv-btn.is-paused{opacity:1}
+  .hv-btn:hover{background:rgba(255,255,255,.35);transform:scale(1.06)}
+  .hv-btn svg{width:28px;height:28px;grid-area:1/1;fill:#fff}
+  .hv-btn .i-play{margin-left:3px}
+  @media (hover:none){.hv-btn{opacity:.85}}
+  .hv-btn .ln{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
+  .hv-btn[hidden]{display:none}
+  .hv-btn .i-play,.hv-btn .i-sound{display:none}
+  .hv-btn.is-paused .i-pause,.hv-btn.is-on .i-muted{display:none}
+  .hv-btn.is-paused .i-play,.hv-btn.is-on .i-sound{display:block}
   .bl-cb1{height:40px;width:auto;filter:brightness(0) invert(1)}
   .brand-lockup .bl-logo{height:62px}
   .bl-x{position:relative;width:18px;height:18px;flex:none;opacity:.75}
@@ -276,6 +312,12 @@
   .omura-word{font-weight:600}
   /* Support section */
   .support{background:#fff}
+  /* Care-from-home section: mirrored split (text left, portrait video right) */
+  .home-care{background:#eef4f2}
+  .split.split-rev{grid-template-columns:1.1fr .9fr}
+  .split.split-rev>.video{order:2}
+  .eyebrow-dark{display:block;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#b8903c;margin-bottom:12px}
+  @media (max-width:860px){.split.split-rev{grid-template-columns:1fr}.split.split-rev>.video{order:0}}
   /* Need help: two brand cards */
   .help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:40px auto 0;align-items:stretch}
   @media (max-width:1100px){.help-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -340,6 +382,8 @@
   .cta .wrap{position:relative;z-index:2}
   .cta h2.under{display:block;margin-bottom:32px}
   .cta h2.under::after{display:none}
+  section.cta{padding-top:82px;padding-bottom:82px}
+  @media (max-width:860px){section.cta{padding-top:62px;padding-bottom:62px}}
   .ripple{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:1px solid rgba(201,161,74,.35);animation:ripple 6s linear infinite;z-index:1}
   .ripple:nth-child(2){animation-delay:-2s}.ripple:nth-child(3){animation-delay:-4s}
   @keyframes ripple{from{transform:scale(.4);opacity:1}to{transform:scale(3.2);opacity:0}}
@@ -402,7 +446,7 @@
 </section>
 END HERO OPTION A -->
 
-<!-- HERO OPTION B (for comparison): three-brand lockup -->
+<!-- HERO OPTION B (three-brand lockup, portrait video), hidden for now, kept for reference
 <section class="hero hero-b">
   <div class="wrap">
     <div class="hero-in">
@@ -422,6 +466,41 @@ END HERO OPTION A -->
     </div>
     <div class="video phone">
       <iframe src="https://player.vimeo.com/video/1254240478?title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="CB1 x Omura – Launch Video 1" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+END HERO OPTION B -->
+
+<!-- HERO OPTION C (for comparison): same content, landscape Omura how-to video -->
+<section class="hero hero-b hero-c">
+  <div class="wrap">
+    <div class="hero-in">
+      <div class="brand-lockup" role="img" aria-label="CB1 Medical, Omura and Dalgety">
+        <img class="bl-cb1" src="https://cb1medical.com/wp-content/themes/devol/img/cb1-logo.svg" alt="">
+        <span class="bl-x" aria-hidden="true"></span>
+        <span class="logo-crop logo-omura bl-logo"></span>
+        <span class="bl-x" aria-hidden="true"></span>
+        <span class="logo-crop logo-dalgety bl-logo"></span>
+      </div>
+      <h1>Specialist-led care you<br>can trust</h1>
+      <ul class="hero-points">
+        <li><span class="hp-dash" aria-hidden="true"></span>Every decision made by a GMC-registered specialist</li>
+        <li><span class="hp-dash" aria-hidden="true"></span>Supported by trusted partners at every step</li>
+      </ul>
+      <a class="btn light" href="https://patient.cb1medical.com/?utm_source=landing&utm_medium=web&utm_campaign=cb1_omura_launch&utm_content=hero_c">Check your eligibility</a>
+    </div>
+    <div class="hero-wide-video">
+      <iframe id="heroCVideo" src="https://player.vimeo.com/video/1138427878?controls=0&autoplay=1&loop=1&muted=1&autopause=0&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="How to use the Omura device"></iframe>
+      <div class="hv-controls">
+        <button type="button" class="hv-btn" id="hvPlay" aria-label="Pause video">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+        <button type="button" class="hv-btn" id="hvMute" aria-label="Unmute video" hidden>
+          <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="ln" d="M16.5 9.5l5 5m0-5l-5 5"/></svg>
+          <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="ln" d="M16 9a4 4 0 0 1 0 6m2.5-8.5a7.5 7.5 0 0 1 0 11"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -449,6 +528,26 @@ END HERO OPTION A -->
       <div class="step card"><h3>Specialist consultation</h3><p>Speak with a GMC-registered specialist consultant about your condition and treatment history.</p></div>
       <div class="step card"><h3>Personal treatment plan</h3><p>If clinically appropriate, your consultant agrees a plan with you. Prescriptions are dispensed by a pharmacy.</p></div>
       <div class="step card"><h3>Ongoing care</h3><p>A free follow-up around three weeks later, then continued clinical support.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARE FROM HOME + VIDEO 1 (text left, portrait video right) -->
+<section class="home-care">
+  <div class="wrap split split-rev">
+    <div>
+      <span class="eyebrow-dark">CB1 Medical x Omura</span>
+      <h2>Specialist care that fits around your life</h2>
+      <p class="lead" style="margin-bottom:24px">Your consultations happen online, so you can speak with a specialist from wherever suits you.</p>
+      <ul class="ticks">
+        <li>Online consultations with GMC-registered specialists</li>
+        <li>A clear plan agreed with your consultant</li>
+        <li>Ongoing follow-ups and clinical support</li>
+      </ul>
+      <a class="btn" href="https://patient.cb1medical.com/?utm_source=landing&utm_medium=web&utm_campaign=cb1_omura_launch&utm_content=home_care" style="margin-top:12px">Check your eligibility</a>
+    </div>
+    <div class="video">
+      <iframe src="https://player.vimeo.com/video/1254240478?title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" title="CB1 x Omura – Launch Video 1" loading="lazy"></iframe>
     </div>
   </div>
 </section>
@@ -492,7 +591,7 @@ END HERO OPTION A -->
       <p class="lead">The Omura X1M is available to CB1 patients, subject to eligibility, on the patient portal.</p>
       <a class="btn ghost" href="https://patient.cb1medical.com/?utm_source=landing&utm_medium=web&utm_campaign=cb1_omura_launch&utm_content=getting_omura">Find out if you're eligible</a>    </div>
     <div class="getting-img">
-      <img src="https://cb1medical.com/wp-content/uploads/2026/11/hSY6ebJg-1.png" alt="Omura X1M devices" loading="lazy">
+      <img src="images/omura-devices.jpg" width="1448" height="1086" alt="Omura X1M devices" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -591,8 +690,7 @@ END HERO OPTION A -->
     var w=b.offsetWidth,h=b.offsetHeight,d=10;if(!w||!h)return;
     b.style.setProperty('--sx',((w+2*d)/w).toFixed(4));b.style.setProperty('--sy',((h+2*d)/h).toFixed(4));
   })}
-  sizeWaves();window.addEventListener('resize',sizeWaves);
-  var header=document.querySelector('header');
+  sizeWaves();window.addEventListener('resize',sizeWaves);  var header=document.querySelector('header');
   var bar=document.getElementById('progress');
   function onScroll(){
     var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
@@ -600,6 +698,29 @@ END HERO OPTION A -->
     bar.style.width=(h>0?(y/h)*100:0)+'%';
   }
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script>
+/* Hero option C: custom play/pause and mute buttons for the background video */
+(function(){
+  var frame=document.getElementById('heroCVideo');
+  if(!frame||!window.Vimeo) return;
+  var player=new Vimeo.Player(frame), playBtn=document.getElementById('hvPlay'), muteBtn=document.getElementById('hvMute');
+  var paused=false, soundOn=false;
+  playBtn.addEventListener('click',function(){
+    paused=!paused;
+    (paused?player.pause():player.play()).catch(function(){});
+    playBtn.classList.toggle('is-paused',paused);
+    playBtn.setAttribute('aria-label',paused?'Play video':'Pause video');
+  });
+  muteBtn.addEventListener('click',function(){
+    soundOn=!soundOn;
+    player.setMuted(!soundOn).catch(function(){});
+    player.setVolume(soundOn?1:0).catch(function(){});
+    muteBtn.classList.toggle('is-on',soundOn);
+    muteBtn.setAttribute('aria-label',soundOn?'Mute video':'Unmute video');
+  });
 })();
 </script>
 </body>
